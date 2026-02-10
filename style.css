@@ -1,0 +1,307 @@
+:root{
+  --charcoal: rgba(45, 29, 29, 0.85);
+  --charcoal-solid:#141414;
+  --deep-black:#19081f;
+  --white:#ffffff;
+  --light-gray:#d6d6d6;
+  --burnt-orange:#d35400;
+  --deep-purple:#6a0dad;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#312727;
+    min-height:200vh;
+}
+
+/* ================= NAVBAR ================= */
+
+
+/* GLOBAL */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins', sans-serif;}
+body{background:#312727;min-height:100vh;}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:var(--charcoal);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 6%;
+  z-index:1000;
+  transition:background 0.3s ease;
+}
+
+/* LOGO */
+.logo{
+  font-family:'Eagle Lake', cursive;
+  font-size:1.5rem;
+  color:var(--white);
+  letter-spacing:1px;
+}
+
+/* NAV LINKS */
+.nav-links{
+  display:flex;
+  gap:28px;
+}
+.nav-links a{
+  color:var(--light-gray);
+  text-decoration:none;
+  font-size:1rem;
+  transition: color 0.3s ease;
+}
+.nav-links a:hover{
+  color:var(--burnt-orange);
+}
+
+/* DESKTOP CTA */
+.cta-desktop{
+  padding:10px 22px;
+  background:var(--burnt-orange);
+  color:var(--white);
+  text-decoration:none;
+  border-radius:30px;
+  font-size:0.95rem;
+  transition:all 0.3s ease;
+}
+.cta-desktop:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(211,84,0,0.4);
+}
+
+/* ================= HAMBURGER ================= */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:6px;
+  cursor:pointer;
+}
+.hamburger span{
+  width:28px;
+  height:3px;
+  background: var(--deep-purple);
+  border-radius:2px;
+  transition: all 0.35s ease;
+}
+.hamburger.active span:nth-child(1){
+  transform: rotate(45deg) translate(5px,5px);
+}
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+.hamburger.active span:nth-child(3){
+  transform: rotate(-45deg) translate(5px,-5px);
+}
+
+/* ================= MOBILE MENU ================= */
+.mobile-menu{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:50vh;
+  background: var(--deep-black);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transform:translateY(-100%);
+  transition: transform 0.4s ease;
+  z-index:1001; /* navbar এর উপরে */
+}
+
+.mobile-menu.active{
+  transform: translateY(0);
+}
+
+.mobile-nav{
+  display: flex;
+  flex-direction: column;
+  gap:20px;
+  width: 80%;
+  align-items: center;
+}
+
+.mobile-item{
+  display:block;
+  width:100%;
+  text-align:center;
+  padding:15px 0;
+  background: var(--deep-purple);
+  border-radius:10px;
+  color: var(--white);
+  text-decoration:none;
+  font-size:1.1rem;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.mobile-item:hover{
+  background:#4b007f;
+  transform: scale(1.05);
+}
+
+
+/* MOBILE RESPONSIVE */
+@media(max-width:900px){
+  .nav-links, .cta-desktop{
+    display:none;
+  }
+  .hamburger{
+    display:flex;
+  }
+}
+
+
+/* ================= HERO SECTION ================= */
+.hero{
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 78px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 78px;
+}
+
+/* SLIDER */
+.hero-slider{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.hero-slide{
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.hero-slide.active{
+    opacity: 1;
+}
+
+/* OVERLAY */
+.hero-overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));
+    z-index: 1;
+}
+
+/* CONTENT */
+.hero-content{
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 48px;
+    text-align: center;
+    animation: fadeUp 1.2s ease forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-content h1{
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.hero-content p{
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    color: #e4e4e4;
+    line-height: 1.7;
+    text-align:center;
+}
+
+/* BOOK A TABLE BUTTON ON HERO (ONLY MOBILE) */
+.hero-btn-mobile{
+    display: none;
+    background: var(--burnt-orange);
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1rem;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.hero-btn-mobile:hover{
+    transform: scale(1.05);
+    box-shadow: 0 10px 26px rgba(211,84,0,0.45);
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= DESKTOP ================= */
+@media(min-width:901px){
+    .hero{
+        margin-top: 78px;
+        min-height: calc(100vh - 78px);
+    }
+
+    /* Hero button hidden on desktop */
+    .hero-btn-mobile{
+        display: none;
+    }
+
+    .cta-desktop{
+        display: inline-block;
+    }
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+    .hero{
+        margin-top: 0;
+        min-height: 100vh;
+        padding: 0 12px;
+    }
+
+    .hero-content h1{
+        font-size: 1.9rem;
+        line-height: 1.35;
+    }
+
+    .hero-content p{
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    .hero-btn-mobile{
+        display: inline-block;
+    }
+
+    .cta-desktop{
+        display: none;
+    }
+}
